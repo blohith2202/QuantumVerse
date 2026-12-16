@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bloch Lab – QuantumVerse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Apply quantum gates and watch the Bloch sphere, probabilities and phase update live.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('qv-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container" style="padding-bottom:48px">
+    <div class="page-head">
+      <h1>Bloch Lab</h1>
+      <p>Pick a gate on the right, watch the vector turn on the left, then read what changed below.</p>
+    </div>
+
+    <div class="lab">
+      <!-- LEFT: sphere, then phase diagram under it -->
+      <div class="lab-left">
+        <div class="card sphere-card" id="sphere-card">
+          <span class="sphere-tag">Bloch sphere</span>
+          <div class="sphere-tools">
+            <button type="button" class="icon-btn" id="btn-reset-view" title="Reset camera" aria-label="Reset camera">⟳</button>
+            <button type="button" class="icon-btn" id="btn-full" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+            <button type="button" class="icon-btn" id="btn-export" title="Export PNG" aria-label="Export PNG">⤓</button>
+          </div>
+          <div class="export-panel" id="export-panel">
+            <b>Export PNG</b>
+            <label>Background <select id="x-bg"><option value="white">White</option><option value="transparent">Transparent</option></select></label>
+            <label>Angle arcs <input type="checkbox" id="x-ann" checked></label>
+            <label>Title and caption <input type="checkbox" id="x-caption" checked></label>
+            <button type="button" class="btn btn--primary btn--small" id="btn-download" style="width:100%">Download</button>
+          </div>
+          <canvas id="cv" aria-label="Interactive Bloch sphere"></canvas>
+          <div class="sphere-hint">Drag to rotate · scroll or pinch to zoom · double-click to reset</div>
+        </div>
+
+        <div class="card">
+          <h3>Phase angle φ</h3>
+          <canvas id="phase" class="phase-wheel" aria-label="Phase wheel"></canvas>
+          <p class="note" id="phase-text" style="text-align:center"></p>
+          <p class="note" style="text-align:center">Z, S, T and RZ only change φ, so probabilities stay the same.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: gates first, then state -->
+      <div class="lab-side">
+        <div class="card">
+          <h3>Gates</h3>
+          <div id="gate-panel"></div>
+          <div class="action-row">
+            <button type="button" class="btn btn--outline btn--small" id="btn-undo">↶ Undo</button>
+            <button type="button" class="btn btn--outline btn--small" id="btn-redo">Redo ↷</button>
+            <button type="button" class="btn btn--ghost btn--small" id="btn-reset">Reset</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Quantum state <span class="pill pill--live">live</span></h3>
+          <div id="state-root"></div>
+          <h4 style="margin-top:16px">Start state</h4>
+          <div class="chip-row" id="presets"></div>
+          <div class="slider"><span>θ</span><input type="range" id="s-theta" min="0" max="180" value="0" aria-label="Start theta"><output id="o-theta">0°</output></div>
+          <div class="slider"><span>φ</span><input type="range" id="s-phi" min="0" max="360" value="0" aria-label="Start phi"><output id="o-phi">0°</output></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card explain-card" style="margin-top:20px">
+      <h3>What just happened?</h3>
+      <div id="explain" aria-live="polite">Pick a gate to begin.</div>
+    </div>
+
+    <div class="lab-bottom">
+      <div class="card"><h3>Measurement probabilities</h3><div id="hist-root"></div></div>
+      <div class="card"><h3>History</h3><ul class="list" id="history"></ul></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="js/ui/lab.js"></script>
+  <script type="module" src="js/ui/gate.js"></script>
+  <script type="module" src="js/theme.js"></script>
+</body>
+</html>

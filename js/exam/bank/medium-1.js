@@ -1,0 +1,20 @@
+// Medium questions, part 1. Use > for the ket bracket and ~ for the minus sign (converted automatically).
+const f = (s) => s.replace(/>/g, '\u27E9').replace(/~/g, '\u2212');
+const Q = (q, correct, wrong, why) => ({ q: f(q), correct: f(correct), wrong: wrong.map(f), why: f(why) });
+export default [
+  Q('Where does the state |+> sit on the Bloch sphere?', 'On the +X axis', ['On the +Y axis', 'At the north pole', 'On the ~X axis'], '|+> = (|0> + |1>)/\u221A2 lies on the equator at \u03C6 = 0, which is the +X direction.'),
+  Q('Which state lies on the ~X axis of the Bloch sphere?', '|~>', ['|+>', '|+i>', '|1>'], '|~> = (|0> ~ |1>)/\u221A2 is on the equator at \u03C6 = \u03C0.'),
+  Q('Which pair of states lies on the +Y and ~Y axes?', '|+i> and |~i>', ['|0> and |1>', '|+> and |~>', '|1> and |+>'], 'They are (|0> \u00B1 i|1>)/\u221A2, the eigenstates of Pauli-Y, on the equator at \u03C6 = \u00B1\u03C0/2.'),
+  Q('Which matrix represents the Pauli-Z gate?', '[[1, 0], [0, ~1]]', ['[[0, 1], [1, 0]]', '[[0, ~i], [i, 0]]', '[[1, 0], [0, i]]'], 'Z leaves |0> alone and multiplies |1> by ~1. The other matrices are X, Y and S.'),
+  Q('Which gate has the matrix [[1, 0], [0, i]]?', 'S (phase) gate', ['T gate', 'Pauli-Z', 'Hadamard'], 'S adds a phase of i to |1>, a quarter turn (\u03C0/2) around the Z axis.'),
+  Q('What phase does the T gate apply to |1>?', 'e^(i\u03C0/4)', ['e^(i\u03C0/2)', 'e^(i\u03C0)', 'e^(i\u03C0/8)'], 'T = diag(1, e^(i\u03C0/4)), an eighth of a full turn about the Z axis.'),
+  Q('Which matrix is the Hadamard gate?', '(1/\u221A2) [[1, 1], [1, ~1]]', ['(1/\u221A2) [[1, 1], [1, 1]]', '(1/\u221A2) [[1, 1], [~1, 1]]', '(1/2) [[1, 1], [1, ~1]]'], 'The ~1 in the bottom-right corner is what turns |1> into |~>. The 1/\u221A2 factor keeps the matrix unitary.'),
+  Q('What does the Hadamard gate do to |+>?', 'Gives |0>', ['Gives |1>', 'Gives |~>', 'Leaves it as |+>'], 'H|+> = HH|0> = |0>, because H undoes itself.'),
+  Q('Placing Pauli-X between two Hadamard gates (HXH) gives which gate?', 'Pauli-Z', ['Pauli-X', 'Pauli-Y', 'Identity'], 'H swaps the X and Z axes, so HXH = Z. Likewise HZH = X.'),
+  Q('Which condition must the matrix U of a valid quantum gate satisfy?', 'U\u2020U = I (it is unitary)', ['U is equal to its own transpose', 'All entries of U are real', 'The determinant of U is 0'], 'Unitary matrices preserve the length of the state vector, so probabilities still add up to 1.'),
+  Q('A qubit is in the state (\u221A3/2)|0> + (1/2)|1>. What is the probability of measuring 1?', '25%', ['50%', '75%', '86.6%'], 'P(1) = |1/2|\u00B2 = 1/4. The 75% is the probability of 0, and 86.6% is the amplitude of |0>, not a probability.'),
+  Q('What is a global phase?', 'An overall factor e^(i\u03B3) multiplying the whole state, which has no observable effect', ['The relative phase between |0> and |1>', 'A phase that changes the measurement probabilities', 'The polar angle \u03B8 on the Bloch sphere'], 'Multiplying every amplitude by the same phase changes no probability, so the physical state is the same. Relative phase does matter.'),
+  Q('For the state cos(\u03B8/2)|0> + e^(i\u03C6) sin(\u03B8/2)|1>, what does \u03C6 represent on the Bloch sphere?', 'The azimuthal angle around the Z axis (the relative phase)', ['The polar angle measured from the +Z axis', 'The probability of measuring 0', 'The global phase'], '\u03B8 sets the latitude (probabilities) and \u03C6 sets the longitude (relative phase).'),
+  Q('Which rotation does the Pauli-X gate perform on the Bloch sphere?', 'A rotation by \u03C0 about the X axis', ['A rotation by \u03C0/2 about the Z axis', 'A rotation by \u03C0 about the Z axis', 'A rotation by \u03C0/2 about the Y axis'], 'X sends the north pole to the south pole by turning the sphere half a turn about the X axis.'),
+  Q('A qubit starts in |0>. You apply H, then Z, then H. What do you measure?', 'Always 1', ['Always 0', '0 or 1 with equal probability', 'It depends on the hardware'], 'H|0> = |+>, Z|+> = |~>, and H|~> = |1>. This is exactly HZH = X.'),
+];

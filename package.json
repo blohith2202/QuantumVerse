@@ -1,0 +1,17 @@
+{
+  "name": "quantumverse",
+  "version": "1.0.0",
+  "description": "Interactive Bloch sphere laboratory for learning single-qubit quantum computing",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/math.test.js && node tests/content.test.js",
+    "dev": "vite"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1"
+  }
+}

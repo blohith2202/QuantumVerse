@@ -1,0 +1,52 @@
+/* base.css — colours, fonts, reset. Change a colour here and the whole site changes. */
+:root {
+  --navy: #0f1f4d;   /* headings, main text   */
+  --ink: #42527a;    /* body text             */
+  --muted: #6b7a9f;  /* small labels          */
+  --blue: #2563eb;   /* main accent           */
+  --blue-d: #1d4ed8;
+  --purple: #7c3aed; /* Y gate, phase arc     */
+  --teal: #0d9488;   /* H gate                */
+  --orange: #f59e0b; /* Z gate, polar arc     */
+  --line: #e3e9f7;
+  --soft: #f6f8fe;
+
+  --radius: 20px;
+  --radius-s: 12px;
+  --shadow: 0 8px 28px rgba(37, 99, 235, 0.08);
+  --shadow-l: 0 18px 50px rgba(15, 31, 77, 0.14);
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --max: 1200px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { margin: 0 0 0.5em; line-height: 1.2; letter-spacing: -0.01em; color: var(--navy); }
+h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 750; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p  { margin: 0 0 1em; color: var(--ink); }
+a  { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, svg, canvas { max-width: 100%; }
+
+/* Mathematical text: textbook look */
+.math { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.45); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

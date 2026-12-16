@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Roadmap – QuantumVerse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A 6-month quantum technology roadmap: fundamentals, mathematics, gates, programming, applications and five specialization paths.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/roadmap.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container rm">
+    <section class="rm-hero">
+      <span class="rm-orbit" aria-hidden="true"></span><span class="rm-orbit rm-orbit--2" aria-hidden="true"></span>
+      <span class="rm-eyebrow">6-month learning path</span>
+      <h1>Quantum Technology Roadmap</h1>
+      <p class="rm-lead">One common foundation, then five specialization paths. Press the ▶ button on any phase to see everything you will study.</p>
+      <div class="rm-stats" id="rm-stats"></div>
+      <div class="rm-prog">
+        <b id="progress-text"></b>
+        <div class="rm-bar"><div class="rm-bar__fill" id="progress-fill"></div></div>
+        <p class="rm-note">Suggested study time: 15–20 hours per week. Your ticks are saved in this browser only.</p>
+      </div>
+      <div class="rm-actions">
+        <button type="button" class="rm-btn" id="rm-expand">Expand all</button>
+        <button type="button" class="rm-btn rm-btn--ghost" id="rm-collapse">Collapse all</button>
+      </div>
+    </section>
+
+    <section class="rm-timeline" id="flow" aria-label="Six-month phases"></section>
+
+    <div class="rm-sec" id="paths-head">
+      <h2>Choose your specialization</h2>
+      <p>Explore all five. Go deep in one or two.</p>
+    </div>
+    <section class="rm-paths" id="paths"></section>
+
+    <div class="rm-sec"><h2>Tools and reading</h2><p>Everything here is free or has a free tier, except the books.</p></div>
+    <section class="rm-resources">
+      <div class="card"><h3>Recommended tools</h3>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Tool / platform</th><th>Main purpose</th></tr></thead><tbody id="tools"></tbody></table></div>
+      </div>
+      <div class="card"><h3>Recommended books</h3>
+        <ul class="rm-books" id="books"></ul>
+      </div>
+    </section>
+
+    <section class="rm-plan card card--soft">
+      <h3>The one-line plan</h3>
+      <p style="margin:0">Understand quantum science → master quantum mathematics → build quantum systems → explore the technologies → specialize → build real projects. Quantum technology is much broader than quantum computing alone.</p>
+    </section>
+
+    <figure class="rm-quote" id="rm-quote">
+      <span class="rm-quote__orb rm-quote__orb--1" aria-hidden="true"></span><span class="rm-quote__orb rm-quote__orb--2" aria-hidden="true"></span>
+      <span class="rm-quote__mark" aria-hidden="true">“</span>
+      <blockquote id="rm-q-text">Anyone who is not shocked by quantum theory has not understood it.</blockquote>
+      <figcaption id="rm-q-by">Niels Bohr</figcaption>
+      <p class="rm-quote__sub">Feeling confused is part of the journey. Keep going.</p>
+      <button type="button" class="rm-btn" id="rm-q-next">Another quote ↻</button>
+    </figure>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="js/ui/roadmap.js"></script>
+</body>
+</html>

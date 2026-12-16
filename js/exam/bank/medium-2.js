@@ -1,0 +1,20 @@
+// Medium questions, part 2. Use > for the ket bracket and ~ for the minus sign (converted automatically).
+const f = (s) => s.replace(/>/g, '\u27E9').replace(/~/g, '\u2212');
+const Q = (q, correct, wrong, why) => ({ q: f(q), correct: f(correct), wrong: wrong.map(f), why: f(why) });
+export default [
+  Q('What does Pauli-X do to the state |+>?', 'Leaves it unchanged', ['Turns it into |~>', 'Turns it into |0>', 'Turns it into |1>'], '|+> is an eigenstate of X with eigenvalue +1, so X|+> = |+>. It lies on the axis that X rotates about.'),
+  Q('Which states are the eigenstates of Pauli-Z?', '|0> and |1>', ['|+> and |~>', '|+i> and |~i>', 'Only |0>'], 'Z|0> = |0> and Z|1> = ~|1>, so both basis states are eigenstates, with eigenvalues +1 and ~1.'),
+  Q('What are the possible measurement outcomes (eigenvalues) of a Pauli operator?', '+1 and ~1', ['0 and 1', '+i and ~i', 'Any real number'], 'Each Pauli matrix squares to the identity, so its eigenvalues can only be +1 or ~1.'),
+  Q('A qubit in |0> is measured in the X basis. What is the probability of getting |+>?', '50%', ['0%', '100%', '25%'], '|0> = (|+> + |~>)/\u221A2, so both X-basis outcomes have probability 1/2.'),
+  Q('Which gate is the square of the T gate?', 'S gate', ['Pauli-Z', 'Pauli-X', 'Hadamard'], 'T adds a phase of \u03C0/4 to |1>, so T applied twice adds \u03C0/2, which is the S gate.'),
+  Q('How many real numbers are needed to describe a pure single-qubit state, ignoring global phase?', '2', ['1', '3', '4'], 'The angles \u03B8 and \u03C6 locate the state on the surface of the Bloch sphere.'),
+  Q('Which state lies on the Bloch sphere equator at \u03C6 = 0?', '|+>', ['|0>', '|1>', '|+i>'], 'On the equator \u03B8 = \u03C0/2, which gives equal probabilities. \u03C6 = 0 points along +X, which is |+>.'),
+  Q('Where does a mixed state lie in the Bloch picture?', 'Inside the sphere', ['On the surface of the sphere', 'At the north pole only', 'Outside the sphere'], 'Pure states lie on the surface. Mixed states have a Bloch vector shorter than 1, so they sit inside the ball.'),
+  Q('A rotation about the Z axis by any angle changes which of the following?', 'The phase \u03C6, but not the Z-basis measurement probabilities', ['The Z-basis probabilities but not the phase', 'Both the polar angle \u03B8 and the probabilities', 'Nothing at all'], 'Rotating about Z moves the state around a line of latitude. The latitude, and so P(0) and P(1), stays the same.'),
+  Q('The Hadamard gate is a rotation by \u03C0 about which axis?', 'An axis halfway between X and Z', ['The Y axis', 'The X axis', 'The Z axis'], 'H swaps the X and Z axes, so it turns the sphere half a turn about the line that bisects them.'),
+  Q('Which sequence turns |0> into |+i> = (|0> + i|1>)/\u221A2?', 'H followed by S', ['S followed by H', 'X followed by H', 'Z followed by S'], 'H|0> = |+>, and S then adds the phase i to |1>. S applied first does nothing to |0>.'),
+  Q('For the state cos(\u03B8/2)|0> + e^(i\u03C6) sin(\u03B8/2)|1>, what is the probability of measuring 0?', 'cos\u00B2(\u03B8/2)', ['sin\u00B2(\u03B8/2)', 'cos(\u03B8/2)', 'cos\u00B2(\u03B8)'], 'The probability is the squared magnitude of the |0> amplitude. The phase e^(i\u03C6) does not affect it.'),
+  Q('You measure a qubit and get 1. If you measure the same qubit again immediately, what happens?', 'You get 1 again with certainty', ['You get 0', 'You get 0 or 1 with equal probability', 'The second measurement is impossible'], 'The first measurement collapsed the state to |1>, which is a basis state, so the result repeats.'),
+  Q('Which of these gates is NOT its own inverse?', 'S gate', ['Hadamard', 'Pauli-X', 'Pauli-Z'], 'H, X and Z each square to the identity. S squared is Z, so the inverse of S is S\u2020, not S.'),
+  Q('Which Pauli gate flips both the bit and the phase of a qubit?', 'Pauli-Y', ['Pauli-X', 'Pauli-Z', 'Hadamard'], 'Y = iXZ, so it acts as a bit flip combined with a phase flip. It rotates the sphere by \u03C0 about the Y axis.'),
+];

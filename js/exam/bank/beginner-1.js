@@ -1,0 +1,28 @@
+// Beginner questions, part 1. To add more, make beginner-2.js, beginner-3.js ... in this folder.
+// Each question: q (question), correct (right answer), wrong (exactly 3 wrong answers), why (short explanation).
+export default [
+  { q: 'What is the quantum analogue of a classical bit?', correct: 'A qubit', wrong: ['A byte', 'A transistor', 'A logic gate'],
+    why: 'A qubit is a two-level quantum system. Unlike a bit, it can be in a superposition of 0 and 1.' },
+  { q: 'Which two states form the computational basis of a single qubit?', correct: '|0\u27E9 and |1\u27E9', wrong: ['|+\u27E9 and |\u2212\u27E9', '|0\u27E9 and |2\u27E9', '|A\u27E9 and |B\u27E9'],
+    why: 'The computational (Z) basis is |0\u27E9 and |1\u27E9. |+\u27E9 and |\u2212\u27E9 form a different basis, the X basis.' },
+  { q: 'What does superposition mean for a qubit?', correct: 'It can be in a combination of |0\u27E9 and |1\u27E9 until it is measured', wrong: ['It is secretly always 0 or 1 and we just do not know which', 'Two qubits swap their states', 'It travels faster than light'],
+    why: 'A superposition a|0\u27E9 + b|1\u27E9 is a genuine combination of both basis states, described by amplitudes a and b.' },
+  { q: 'What does the Hadamard gate do to |0\u27E9?', correct: 'Creates the equal superposition (|0\u27E9 + |1\u27E9)/\u221A2', wrong: ['Flips it to |1\u27E9', 'Leaves it unchanged', 'Creates (|0\u27E9 \u2212 |1\u27E9)/\u221A2'],
+    why: 'H|0\u27E9 = |+\u27E9 = (|0\u27E9 + |1\u27E9)/\u221A2. The minus version, |\u2212\u27E9, is what H does to |1\u27E9.' },
+  { q: 'Which gate is the quantum NOT (bit-flip) gate?', correct: 'Pauli-X', wrong: ['Pauli-Z', 'Hadamard', 'S gate'],
+    why: 'Pauli-X swaps |0\u27E9 and |1\u27E9. It is a rotation by \u03C0 around the X axis of the Bloch sphere.' },
+  { q: 'A qubit is in the state (|0\u27E9 + |1\u27E9)/\u221A2. What is the probability of measuring 0?', correct: '50%', wrong: ['70.7%', '100%', '25%'],
+    why: 'Probability is the squared amplitude: (1/\u221A2)\u00B2 = 1/2. The value 70.7% is the amplitude, not the probability.' },
+  { q: 'Which state sits at the north pole of the Bloch sphere?', correct: '|0\u27E9', wrong: ['|1\u27E9', '|+\u27E9', '|+i\u27E9'],
+    why: 'By convention |0\u27E9 is the north pole (+Z) and |1\u27E9 is the south pole (\u2212Z).' },
+  { q: 'What happens to a superposition when you measure the qubit in the computational basis?', correct: 'It collapses to |0\u27E9 or |1\u27E9', wrong: ['It stays in superposition and shows both results', 'It splits into two copies of itself', 'It turns into a qutrit'],
+    why: 'Measurement gives one definite outcome, with probabilities given by the squared amplitudes, and the state collapses to it.' },
+  { q: 'How many complex amplitudes describe a general 2-qubit state?', correct: '4', wrong: ['2', '6', '8'],
+    why: 'Two qubits have 2\u00B2 = 4 basis states (00, 01, 10, 11), each with one amplitude.' },
+  { q: 'What is entanglement?', correct: 'A correlation between qubits that cannot be described by separate states for each qubit', wrong: ['Two qubits physically glued together', 'A single qubit being in superposition', 'Sending a qubit through a cable'],
+    why: 'In an entangled state such as a Bell state, the whole system has a definite state but the individual qubits do not.' },
+  { q: 'What does the Pauli-Z gate do to |+\u27E9?', correct: 'Turns it into |\u2212\u27E9', wrong: ['Leaves it as |+\u27E9', 'Turns it into |0\u27E9', 'Turns it into |1\u27E9'],
+    why: 'Z flips the sign of the |1\u27E9 amplitude, so (|0\u27E9 + |1\u27E9)/\u221A2 becomes (|0\u27E9 \u2212 |1\u27E9)/\u221A2 = |\u2212\u27E9.' },
+  { q: 'How many basis states does a 3-qubit register have?', correct: '8', wrong: ['3', '6', '9'],
+    why: 'n qubits have 2\u207F basis states, so 3 qubits have 2\u00B3 = 8.' },
+];

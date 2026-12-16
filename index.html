@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>QuantumVerse – Learn the qubit by seeing it</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Interactive Bloch sphere laboratory for learning single-qubit quantum computing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('qv-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <span class="eyebrow">Interactive quantum learning</span>
+          <h1>Understand the qubit by <span style="color:var(--blue)">seeing</span> it.</h1>
+          <p class="lead">Every state of a single qubit is a point on a sphere. Every quantum gate is a rotation. Learn the idea, read the matrix, then watch it move.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="learn.html">Start learning</a>
+            <a class="btn btn--outline" href="lab.html">Open the Bloch Lab</a>
+          </div>
+        </div>
+
+        <!-- Static illustration of the sphere -->
+        <div class="hero__visual">
+          <svg viewBox="0 0 360 360" width="360" height="360" role="img" aria-label="Bloch sphere illustration">
+            <defs>
+              <radialGradient id="g" cx="35%" cy="30%" r="80%">
+                <stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#bfdbfe" stop-opacity=".7"/><stop offset="1" stop-color="#60a5fa" stop-opacity=".5"/>
+              </radialGradient>
+              <radialGradient id="s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2563eb" stop-opacity=".25"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="180" cy="335" rx="110" ry="16" fill="url(#s)"/>
+            <circle cx="180" cy="170" r="140" fill="url(#g)" stroke="#2563eb" stroke-opacity=".5" stroke-width="2"/>
+            <ellipse cx="180" cy="170" rx="140" ry="42" fill="none" stroke="#3b6fd8" stroke-opacity=".7" stroke-width="2"/>
+            <ellipse cx="180" cy="170" rx="55" ry="140" fill="none" stroke="#3b6fd8" stroke-opacity=".35"/>
+            <ellipse cx="180" cy="170" rx="110" ry="140" fill="none" stroke="#3b6fd8" stroke-opacity=".3"/>
+            <line x1="180" y1="10" x2="180" y2="330" stroke="#1e3a8a" stroke-width="2"/>
+            <path d="M180 170 L248 78" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="254,70 232,80 246,92" fill="#1d4ed8"/>
+            <path d="M180 112 A58 58 0 0 1 218 124" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <text x="180" y="-0" font-size="0"></text>
+            <text x="192" y="22" font-size="16" font-weight="700" fill="#42527a">|0⟩</text>
+            <text x="192" y="352" font-size="16" font-weight="700" fill="#42527a">|1⟩</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING PATH -->
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">Your learning path</span>
+        <h2>Four steps, from idea to experiment</h2>
+        <div class="grid grid-4" style="margin-top:24px">
+          <a class="card card--link" href="learn.html"><div class="card__num">1</div><h3>Learn</h3><p>What a qubit is, what superposition means, and how the Bloch sphere shows it.</p></a>
+          <a class="card card--link" href="gates.html"><div class="card__num">2</div><h3>Gate Library</h3><p>Each gate with its matrix, truth table and the rotation it performs.</p></a>
+          <a class="card card--link" href="lab.html"><div class="card__num">3</div><h3>Bloch Lab</h3><p>Apply gates, watch the vector rotate, read probabilities and phase live.</p></a>
+          <a class="card card--link" href="experiments.html"><div class="card__num">4</div><h3>Experiments</h3><p>Guided challenges to test what you learned.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section section--soft">
+      <div class="container grid grid-3">
+        <div class="card"><h3>See the maths</h3><p>Every number on screen comes from the real matrix, and every animation follows the true rotation axis.</p></div>
+        <div class="card"><h3>Learn in order</h3><p>Plain-language explanation first, then the truth table, then hands-on simulation.</p></div>
+        <div class="card"><h3>Measure like IBM</h3><p>Exact probabilities plus simulated shots, so students see why results are random.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module">
+    import { mountLayout } from './js/components/layout.js';
+    mountLayout();
+  </script>
+  <script type="module" src="js/ui/gate.js"></script>
+  <script type="module" src="js/theme.js"></script>
+</body>
+</html>

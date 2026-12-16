@@ -1,0 +1,100 @@
+:root { --qv-blue: #2563eb; --qv-teal: #14b8a6; --qv-ink: #0b1b4a; --qv-ease: cubic-bezier(.2, .8, .2, 1); }
+
+/* ===== Learn: collapsible lessons ===== */
+.qv-head { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+.qv-head__t { flex: 1; min-width: 0; }
+.qv-chev {
+  flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: var(--qv-blue); background: #fff; border: 1px solid #dbe3f5;
+  transition: background .25s, box-shadow .25s;
+}
+.qv-chev svg { transition: transform .4s var(--qv-ease); }
+.qv-head:hover .qv-chev { background: #eef3ff; box-shadow: 0 4px 14px rgba(37, 99, 235, .18); }
+.lq-lesson.is-open .qv-chev svg { transform: rotate(180deg); }
+.qv-chev:focus-visible { outline: 3px solid rgba(37, 99, 235, .45); outline-offset: 2px; }
+
+.qv-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s var(--qv-ease), visibility 0s .45s; }
+.lq-lesson.is-open > .qv-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .45s var(--qv-ease), visibility 0s; }
+.qv-body__inner { overflow: hidden; min-height: 0; }
+.lq-lesson.is-open > .qv-body > .qv-body__inner { padding-top: 16px; animation: qv-fade .5s var(--qv-ease) both; }
+
+#lq-expand.qv-on, #lq-collapse.qv-on { background: #eaf1ff; border-color: var(--qv-blue); color: var(--qv-blue); }
+
+/* ===== Toasts ===== */
+.qv-toasts { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1100; display: grid; gap: 10px; width: min(92vw, 420px); }
+.qv-toast {
+  display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 14px;
+  background: var(--qv-ink); color: #fff; font-weight: 600; box-shadow: 0 12px 32px rgba(11, 27, 74, .3);
+  animation: qv-toast-in .45s var(--qv-ease) both;
+}
+.qv-toast.out { animation: qv-toast-out .35s ease forwards; }
+.qv-toast__i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--qv-teal); flex: none; }
+
+/* ===== Celebration popup ===== */
+.qv-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1200; }
+.qv-modal {
+  position: fixed; inset: 0; z-index: 1150; display: grid; place-items: center; padding: 20px;
+  background: rgba(11, 27, 74, .55); backdrop-filter: blur(6px); animation: qv-fade .3s ease both;
+}
+.qv-modal.out { animation: qv-fade-out .25s ease forwards; }
+.qv-modal__card {
+  width: min(520px, 100%); text-align: center; padding: 34px 28px 28px; border-radius: 24px; background: #fff;
+  border-top: 6px solid transparent; border-image: linear-gradient(90deg, var(--qv-blue), var(--qv-teal), #7c3aed) 1;
+  box-shadow: 0 30px 80px rgba(11, 27, 74, .35); animation: qv-pop .55s var(--qv-ease) both;
+}
+.qv-modal__card h2 { margin: 14px 0 8px; color: var(--qv-ink); }
+.qv-modal__card p { margin: 0 0 14px; color: #475569; line-height: 1.55; }
+.qv-modal__card .qv-next { font-weight: 600; color: var(--qv-ink); }
+.qv-trophy { position: relative; width: 92px; height: 92px; margin: 0 auto; display: grid; place-items: center; font-size: 46px; }
+.qv-trophy::before, .qv-trophy::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(20, 184, 166, .35), transparent 70%); animation: qv-ring 2s ease-out infinite; }
+.qv-trophy::after { animation-delay: 1s; }
+.qv-trophy span { position: relative; animation: qv-bounce 1.4s var(--qv-ease) .2s both; }
+.qv-tiles { display: flex; gap: 10px; justify-content: center; margin: 4px 0 16px; flex-wrap: wrap; }
+.qv-tile { min-width: 96px; padding: 10px 14px; border-radius: 14px; background: #f1f5ff; display: grid; gap: 2px; animation: qv-fade .6s var(--qv-ease) .35s both; }
+.qv-tile b { font-size: 1.5rem; color: var(--qv-blue); }
+.qv-tile span { font-size: .78rem; color: #64748b; font-weight: 600; }
+.qv-modal__btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ===== Roadmap card at the bottom of Experiments ===== */
+.qv-finale {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 24px; padding: 22px 24px;
+  border-radius: 20px; background: #fff; border: 1px solid #dbe3f5; box-shadow: 0 6px 20px rgba(11, 27, 74, .06);
+  transition: background .5s, box-shadow .5s, border-color .5s;
+}
+.qv-finale__icon { font-size: 34px; width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; background: #f1f5ff; flex: none; }
+.qv-finale__txt { flex: 1 1 260px; min-width: 0; }
+.qv-finale__txt h3 { margin: 0 0 4px; color: var(--qv-ink); }
+.qv-finale__txt p { margin: 0; color: #475569; }
+.qv-finale__btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.qv-finale.is-ready { background: linear-gradient(135deg, #eaf1ff, #e6fbf7); border-color: rgba(20, 184, 166, .5); box-shadow: 0 14px 36px rgba(20, 184, 166, .2); }
+.qv-finale.is-ready .qv-finale__icon { background: #fff; animation: qv-float 3s ease-in-out infinite; }
+.qv-finale.is-ready .btn--primary { animation: qv-glow 2.4s ease-in-out infinite; }
+
+@keyframes qv-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes qv-fade-out { to { opacity: 0; } }
+@keyframes qv-pop { from { opacity: 0; transform: scale(.88) translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes qv-bounce { 0% { transform: scale(0) rotate(-20deg); } 60% { transform: scale(1.2) rotate(6deg); } 100% { transform: none; } }
+@keyframes qv-ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes qv-toast-in { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes qv-toast-out { to { opacity: 0; transform: translateY(10px); } }
+@keyframes qv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes qv-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, .45); } 50% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .qv-body, .qv-chev svg { transition: none !important; }
+  .qv-modal, .qv-modal__card, .qv-toast, .qv-trophy::before, .qv-trophy::after, .qv-trophy span,
+  .qv-finale__icon, .qv-finale .btn--primary, .qv-tile, .qv-body__inner { animation: none !important; }
+}
+/* ===== Locked roadmap card (Experiments) ===== */
+.qv-finale.is-locked { background: #f8fafc; border-style: dashed; }
+.qv-finale.is-locked .qv-finale__icon { filter: grayscale(1); opacity: .7; }
+.qv-finale .btn.is-locked { opacity: .65; cursor: not-allowed; box-shadow: none; animation: none; }
+
+/* ===== Locked roadmap card (Experiments) ===== */
+.qv-finale.is-locked { background: #f8fafc; border-style: dashed; }
+.qv-finale.is-locked .qv-finale__icon { filter: grayscale(1); opacity: .7; }
+.qv-finale .btn.is-locked { opacity: .65; cursor: not-allowed; box-shadow: none; animation: none; }
+
+/* ===== Locked Roadmap link in the menu ===== */
+a[data-qv-locked]::after { content: " \1F512"; font-size: .8em; opacity: .8; }
+a[data-qv-locked] { opacity: .85; }

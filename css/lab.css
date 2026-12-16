@@ -1,0 +1,41 @@
+/* lab.css — Bloch Lab layout: sphere LEFT (fixed size), gates RIGHT, results below. */
+:root { --sphere: 560px; }
+
+.lab { display: grid; grid-template-columns: calc(var(--sphere) + 44px) 1fr; gap: 20px; align-items: start; }
+
+/* Sphere card — the canvas has a FIXED size on desktop */
+.sphere-card { position: relative; padding: 22px; background: linear-gradient(180deg, #fff 0%, #f3f7ff 100%); }
+.sphere-card canvas { display: block; width: var(--sphere); height: var(--sphere); touch-action: none; cursor: grab; }
+.sphere-card canvas:active { cursor: grabbing; }
+.sphere-tag { position: absolute; top: 16px; left: 16px; background: var(--navy); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 7px 14px; border-radius: 12px; z-index: 2; }
+.sphere-tools { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 2; }
+.sphere-hint { margin-top: 8px; font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+/* Fullscreen: let the canvas fill the screen */
+.sphere-card:fullscreen { display: grid; place-items: center; border-radius: 0; }
+.sphere-card:fullscreen canvas { width: min(92vh, 92vw); height: min(92vh, 92vw); }
+
+/* Export panel (opens under the download button) */
+.export-panel { position: absolute; top: 62px; right: 14px; width: 240px; z-index: 5; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow-l); display: none; font-size: 0.88rem; }
+.export-panel.open { display: block; }
+.export-panel label { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; font-weight: 600; }
+.export-panel select { border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font: inherit; }
+
+/* Right column */
+.lab-side { display: grid; gap: 20px; }
+.state-formula { text-align: center; font: italic 1.35rem Georgia, "Times New Roman", serif; margin: 4px 0 6px; }
+.state-ket { text-align: center; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+/* Bottom row: phase wheel + probabilities + history */
+.lab-bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+.phase-wheel { display: block; margin: 0 auto; width: 190px; height: 190px; }
+
+/* Tablet & mobile: stack, sphere scales down but stays square */
+@media (max-width: 1100px) {
+  .lab { grid-template-columns: 1fr; }
+  .sphere-card { max-width: calc(var(--sphere) + 44px); margin: 0 auto; width: 100%; }
+  .sphere-card canvas { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+  .lab-bottom { grid-template-columns: 1fr; }
+}

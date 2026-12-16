@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Learn – QuantumVerse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Learn quantum computing visually: classical vs quantum, wave-particle duality, superposition, interference, entanglement, no-cloning and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('qv-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/learn.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container" style="padding-bottom:48px">
+    <div class="page-head">
+      <h1>Learn quantum computing</h1>
+      <p>Nine lessons from first principles. Click the arrows to open an explanation, the maths, or a live experiment.</p>
+    </div>
+
+    <div class="card lq-toolbar">
+      <div class="lq-toolbar__top">
+        <b id="lq-progress-text">0 of 9 lessons understood</b>
+        <div class="lq-btns"><button type="button" class="btn btn--outline btn--small" id="lq-expand">Expand all</button><button type="button" class="btn btn--ghost btn--small" id="lq-collapse">Collapse all</button></div>
+      </div>
+      <div class="lq-progress"><div id="lq-progress-fill"></div></div>
+      <nav class="lq-chapters" id="lq-chapters" aria-label="Lessons"></nav>
+    </div>
+
+    <div id="lessons"></div>
+
+    <section class="card lq-lesson" id="cheatsheet">
+      <header class="lq-lesson__head"><span class="card__num">Σ</span><div><h2>Quantum in one page</h2><p class="lq-goal">The whole course as a quick revision sheet.</p></div></header>
+      <div class="table-wrap"><table class="table lq-table">
+        <thead><tr><th>Idea</th><th>One-line meaning</th><th>Key formula</th></tr></thead>
+        <tbody>
+          <tr><td><b>Qubit</b></td><td>A two-level system with two amplitudes</td><td>|ψ⟩ = α|0⟩ + β|1⟩</td></tr>
+          <tr><td><b>Born rule</b></td><td>Probability is amplitude squared</td><td>P(x) = |⟨x|ψ⟩|²</td></tr>
+          <tr><td><b>Wave–particle</b></td><td>Matter has a wavelength</td><td>λ = h/p, E = hf</td></tr>
+          <tr><td><b>Interference</b></td><td>Add amplitudes first, then square</td><td>P(0) = cos²(φ/2)</td></tr>
+          <tr><td><b>Entanglement</b></td><td>A joint state that is not a product</td><td>(|00⟩ + |11⟩)/√2</td></tr>
+          <tr><td><b>No-cloning</b></td><td>Unknown states cannot be copied</td><td>⟨ψ|φ⟩ = ⟨ψ|φ⟩²</td></tr>
+          <tr><td><b>Gates</b></td><td>Reversible rotations of the Bloch sphere</td><td>U†U = I</td></tr>
+          <tr><td><b>Grover</b></td><td>Quadratic speed-up for search</td><td>(π/4)·√N steps</td></tr>
+          <tr><td><b>Scaling</b></td><td>n qubits need 2<sup>n</sup> amplitudes</td><td>Memory = 2<sup>n</sup> × 16 B</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="card lq-lesson" id="quiz-card">
+      <header class="lq-lesson__head"><span class="card__num">?</span><div><h2>Check yourself</h2><p class="lq-goal">Pick Easy, Medium or Hard. You get 10 random questions every time.</p></div></header>
+      <div id="quiz"></div>
+    </section>
+
+    <section class="card card--soft" style="margin-top:20px">
+      <h3>Next step</h3>
+      <p>See every gate with its matrix and truth table, experiment on the sphere, or take on the challenges.</p>
+      <div class="lq-btns"><a class="btn btn--primary" href="gates.html">Gate Library</a><a class="btn btn--outline" href="lab.html">Bloch Lab</a><a class="btn btn--outline" href="experiments.html">Experiments</a></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- The header loads on its own, so it always appears even if something else fails -->
+  <script type="module">
+    import('./js/components/layout.js').then((m) => m.mountLayout()).catch((e) => console.error('layout.js failed:', e));
+  </script>
+  <script type="module" src="js/ui/learn.js"></script>
+  <script type="module" src="js/ui/gate.js"></script>
+  <script type="module" src="js/theme.js"></script>
+</body>
+</html>

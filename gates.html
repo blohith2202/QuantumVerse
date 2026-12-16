@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gate Library – QuantumVerse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Every single-qubit gate with its matrix, truth table and rotation on the Bloch sphere.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('qv-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div class="page-head">
+      <h1>Gate Library</h1>
+      <p>For each gate: the idea in words, the matrix, the truth table, and the rotation you can watch.</p>
+    </div>
+    <div class="gate-tabs" id="tabs" role="tablist" aria-label="Choose a gate"></div>
+
+    <div class="grid grid-2 gate-detail">
+      <div class="card" id="info"></div>
+      <div class="card">
+        <h3>Watch it move</h3>
+        <div class="mini-sphere"><canvas id="cv" aria-label="Bloch sphere showing the gate"></canvas></div>
+        <div class="sphere-hint">Drag to rotate · scroll or pinch to zoom</div>
+        <label class="field">Start from <select id="input"></select></label>
+        <div class="slider" id="angle-row" hidden><span>Angle θ</span><input type="range" id="angle" min="-360" max="360" step="5" value="90" aria-label="Rotation angle"><output id="angle-out">90°</output></div>
+        <div class="action-row">
+          <button type="button" class="btn btn--primary btn--small" id="play">▶ Apply gate</button>
+          <button type="button" class="btn btn--ghost btn--small" id="again">Reset</button>
+          <button type="button" class="btn btn--ghost btn--small" id="reset-view">Reset camera</button>
+          <a class="btn btn--outline btn--small" id="lab-link" href="lab.html">Try it in the Lab →</a>
+        </div>
+        <p class="note" id="note" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="truth-title">Truth table</h3>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Input</th><th>Output</th><th>P(0)</th><th>P(1)</th><th>Bloch vector (x, y, z)</th></tr></thead>
+        <tbody id="truth-body"></tbody>
+      </table></div>
+      <p class="note">Outputs are computed from the matrix, with the global phase removed because it cannot be measured. For example Y|0⟩ = i|1⟩ is shown as |1⟩.</p>
+    </div>
+
+    <div class="card" style="margin:20px 0 48px">
+      <h3>All gates at a glance</h3>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Gate</th><th>Family</th><th>Axis</th><th>Angle</th><th>In one line</th></tr></thead>
+        <tbody id="overview"></tbody>
+      </table></div>
+      <p class="note">Click a row to open that gate.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  
+  <script type="module" src="js/ui/gatesPage.js"></script>
+  <script type="module" src="js/ui/gate.js"></script>
+  <script type="module" src="js/theme.js"></script>
+</body>
+</html>

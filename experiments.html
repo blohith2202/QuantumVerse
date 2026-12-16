@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Experiments – QuantumVerse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Guided challenges: reach a target state on the Bloch sphere using quantum gates.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>try{if(localStorage.getItem('qv-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+  <main class="container" style="padding-bottom:48px">
+    <div class="page-head">
+      <h1>Experiments</h1>
+      <p>Each challenge gives a start state and a goal. Reach the goal with the allowed gates, using as few as you can.</p>
+    </div>
+
+    <div class="card card--soft">
+      <b id="progress-text"></b>
+      <div class="progress">
+        <div class="progress__fill" id="progress-fill"></div>
+      </div>
+      <div class="exp-list" id="exp-list"></div>
+      <button type="button" class="btn btn--ghost btn--small" id="clear-progress">
+        Clear progress
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <span class="pill" id="task-level"></span>
+      <h2 id="task-title" style="margin-top:8px"></h2>
+      <p id="task-text"></p>
+      <p class="note" id="allowed"></p>
+    </div>
+
+    <div class="exp-layout">
+      <div class="card sphere-card exp-sphere">
+        <span class="sphere-tag">Your qubit</span>
+        <canvas id="cv" aria-label="Your Bloch sphere"></canvas>
+        <div class="sphere-hint">Drag to rotate · scroll or pinch to zoom</div>
+        <div style="text-align:center">
+          <button type="button" class="btn btn--ghost btn--small" id="reset-view">
+            Reset camera
+          </button>
+        </div>
+      </div>
+
+      <div class="exp-side">
+        <div class="card goal-card">
+          <h3>🎯 Goal</h3>
+          <canvas id="goal-cv" aria-label="Goal state on the Bloch sphere"></canvas>
+          <p class="note" id="goal-text" style="text-align:center"></p>
+        </div>
+
+        <div class="card">
+          <h3>Gates</h3>
+          <div id="gate-panel"></div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn--outline btn--small" id="btn-undo">↶ Undo</button>
+            <button type="button" class="btn btn--outline btn--small" id="btn-redo">Redo ↷</button>
+            <button type="button" class="btn btn--ghost btn--small" id="btn-reset">Restart</button>
+            <button type="button" class="btn btn--ghost btn--small" id="btn-hint">💡 Hint</button>
+            <button type="button" class="btn btn--ghost btn--small" id="btn-solution">Show solution</button>
+          </div>
+
+          <div class="banner banner--info" id="banner" aria-live="polite"></div>
+          <div class="reveal" id="hint-box" hidden></div>
+          <div class="reveal" id="solution-box" hidden></div>
+          <ol class="steps" id="steps"></ol>
+
+          <button type="button" class="btn btn--primary" id="next" hidden style="margin-top:14px">
+            Next challenge →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QuantumVerse finale section -->
+    <section class="qv-finale" id="finale" aria-live="polite">
+      <div class="qv-finale__icon" aria-hidden="true">🗺️</div>
+      <div class="qv-finale__txt">
+        <h3 id="finale-title"></h3>
+        <p id="finale-text"></p>
+      </div>
+      <div class="qv-finale__btns">
+        <a class="btn btn--primary" id="finale-btn" href="roadmap.html">View roadmap →</a>
+        <button type="button" class="btn btn--outline btn--small" id="finale-replay" hidden>
+          🏆 See your result
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/ui/experiments.js"></script>
+  <script type="module" src="js/ui/gate.js"></script>
+  <script type="module" src="js/theme.js"></script>
+</body>
+</html>

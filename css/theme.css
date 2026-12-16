@@ -1,0 +1,45 @@
+/* ===== Theme toggle button ===== */
+.qv-theme {
+  width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center; flex: none;
+  cursor: pointer; color: #0b1b4a; background: #fff; border: 1px solid #dbe3f5; padding: 0;
+  transition: background .25s, transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .25s;
+}
+.qv-theme:hover { background: #eef3ff; transform: rotate(18deg); box-shadow: 0 4px 14px rgba(37, 99, 235, .2); }
+.qv-theme:focus-visible { outline: 3px solid rgba(37, 99, 235, .45); outline-offset: 2px; }
+.qv-theme svg { display: block; }
+.qv-theme--float { position: fixed; right: 18px; bottom: 18px; z-index: 1000; box-shadow: 0 8px 24px rgba(11, 27, 74, .22); }
+
+/* ===== Dark theme: one switch, no edits to your existing CSS ===== */
+html[data-theme="dark"] { background: #fff; filter: invert(.92) hue-rotate(180deg); }
+html[data-theme="dark"] img,
+html[data-theme="dark"] video,
+html[data-theme="dark"] picture { filter: invert(1) hue-rotate(180deg); }
+@media print { html[data-theme="dark"] { filter: none; } }
+
+/* ===== Copy button on gate cards ===== */
+.qv-copy-host { position: relative; }
+.qv-copy-host h2 { padding-right: 104px; }
+.qv-copy {
+  position: absolute; top: 14px; right: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 13px; border-radius: 999px; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
+  color: #2563eb; background: #fff; border: 1px solid #cddafb;
+  transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+.qv-copy:hover { background: #eef3ff; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, .16); }
+.qv-copy:focus-visible { outline: 3px solid rgba(37, 99, 235, .45); outline-offset: 2px; }
+.qv-copy svg { flex: none; }
+.qv-copy.is-ok { color: #fff; background: #14b8a6; border-color: #14b8a6; }
+.qv-copy.is-fail { color: #fff; background: #ef4444; border-color: #ef4444; }
+
+/* ===== Sticky sphere (desktop only) ===== */
+@media (min-width: 900px) {
+  .qv-stickyrow { align-items: start; }
+  .qv-sticky {
+    position: sticky; top: var(--qv-top, 12px); align-self: start;
+    max-height: calc(100vh - var(--qv-top, 12px) - 12px); overflow: auto;
+  }
+  /* swaps left and right without changing column widths */
+  .qv-flip { direction: rtl; }
+  .qv-flip > * { direction: ltr; }
+}
+@media (prefers-reduced-motion: reduce) { .qv-theme, .qv-copy { transition: none; } .qv-theme:hover { transform: none; } }
