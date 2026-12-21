@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Double-Slit Experiment - QuantumVerse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="An interactive 3D double-slit laboratory. Fire particles one at a time, watch the interference pattern build up and see what which-path detection does.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('qv-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <div id="ds-app" class="ds-app"><p class="ds-boot">Loading the Double-Slit laboratory...</p></div>
+    <noscript><p>The Double-Slit laboratory needs JavaScript. Please enable it in your browser.</p></noscript>
+  </main>
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/doubleslit/main.js"></script>
+  <script type="module" src="js/ui/gate.js"></script>
+  <script type="module" src="js/theme.js"></script>
+</body>
+</html>

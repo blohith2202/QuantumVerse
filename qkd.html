@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>QuantumVerse - Quantum Key Distribution Interactive Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive BB84 quantum key distribution laboratory (educational simulation).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/qkd.css"></head>
+<body data-mode="learning">
+<header class="top">
+ <a class="brand" href="experiments.html">&larr; QuantumVerse</a>
+ <nav id="nav" aria-label="Sections"><a href="#welcome">Welcome</a><a href="#concepts">Concepts</a><a href="#lab">Lab</a><a href="#analytics">Analytics</a><a href="#summary">Summary</a><a href="#quiz">Quiz</a><a href="#tasks">Tasks</a></nav>
+ <div class="journey" title="Learning journey progress"><span id="jtext">0/6</span><div class="bar"><span id="jfill"></span></div></div>
+</header>
+<noscript><p class="boot">This laboratory needs JavaScript.</p></noscript>
+<div id="boot" class="boot">Loading laboratory&hellip;</div>
+<script>setTimeout(function(){var b=document.getElementById('boot');if(b)b.innerHTML='The lab did not load. ES modules do not work from file://. Run <code>npm run dev</code> and open the localhost address.';},4000);</script>
+<main>
+<section id="welcome" class="hero">
+ <span class="tag">Educational simulation &middot; Intermediate &middot; ~10 min &middot; Protocol: BB84</span>
+ <h1>QUANTUMVERSE<br><span class="grad">Quantum Key Distribution Interactive Lab</span></h1>
+ <p class="tagline">Secure Communication. Powered by Quantum Physics.</p>
+ <p class="lead">Quantum Key Distribution allows two people to establish a shared secret key using quantum states. Discover how Alice and Bob exchange a key and how an eavesdropper can be detected using quantum physics.</p>
+ <div class="chips"><i>Photons</i><i>Polarization</i><i>Quantum measurement</i><i>Uncertainty</i><i>Eavesdropping</i><i>Encryption</i></div>
+ <div class="btns center"><a class="btn" href="#lab">Start the experiment</a><a class="btn alt" href="#concepts">Learn the concepts first</a></div>
+ <div class="journeymap" aria-label="Learning journey"><span>Concepts</span><span>Simulation</span><span>Eve</span><span>Summary</span><span>Quiz</span><span>Tasks</span></div>
+ <p class="note">This is a software simulation of the BB84 protocol with an ideal single-photon model. It is not a real quantum communication system.</p>
+</section>
+
+<section id="concepts"><h2>BB84 concepts</h2>
+ <div class="grid">
+ <div class="card"><h3>Quantum key distribution</h3><p>QKD creates a shared random <b>key</b> using photons. It does not carry the message: the message is encrypted later with that key. Its security comes from physics: measurement disturbs quantum states, and unknown states cannot be copied.</p></div>
+ <div class="card"><h3>Alice, Bob and Eve</h3><p><b>Alice</b> sends photons, <b>Bob</b> receives and measures them, <b>Eve</b> is a possible eavesdropper on the quantum channel. They also share a public classical channel that Eve can listen to but must not be able to tamper with (authentication).</p></div>
+ <div class="card"><h3>Two bases</h3><p>Rectilinear (+): horizontal = 0, vertical = 1. Diagonal (&times;): 45&deg; = 0, 135&deg; = 1. States from different bases are not perfectly distinguishable: measuring in the wrong basis gives a 50/50 result.</p></div>
+ <div class="card"><h3>No-cloning</h3><p>An unknown quantum state cannot be copied perfectly. Eve cannot keep a copy and forward the original: she must measure, and a wrong-basis guess leaves a footprint.</p></div>
+ <div class="card"><h3>Why 25%?</h3><p>If Eve intercepts every photon with a random basis, she is wrong half of the time. When she is wrong, Bob (using Alice&#39;s basis) is wrong half of the time. &frac12; &times; &frac12; = <b>25%</b> errors in the sifted key. Intercepting a fraction f gives about f/4. This is the ideal model, not a universal detection rule.</p></div>
+ <div class="card"><h3>Not magic</h3><p>Noise also causes errors, so a high QBER means &quot;something is wrong&quot;. Detection is statistical and real systems need authentication, error correction, privacy amplification and protection against many other attacks.</p></div>
+ </div>
+ <h3 class="sub">Try a photon</h3>
+ <div class="panel viz">
+  <svg id="vis" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Photon polarization"><circle cx="100" cy="100" r="86" fill="none" stroke="#1d3159" stroke-width="2"/><line x1="14" y1="100" x2="186" y2="100" stroke="#1d3159"/><line x1="100" y1="14" x2="100" y2="186" stroke="#1d3159"/><g id="vline"><line x1="34" y1="100" x2="166" y2="100" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/></g></svg>
+  <div>
+   <div class="btns" role="group" aria-label="Choose polarization"><button class="alt vbtn" data-b="+" data-v="0">Horizontal (0&deg;)</button><button class="alt vbtn" data-b="+" data-v="1">Vertical (90&deg;)</button><button class="alt vbtn" data-b="x" data-v="0">+45&deg;</button><button class="alt vbtn" data-b="x" data-v="1">&minus;45&deg; (135&deg;)</button></div>
+   <p id="vinfo" class="mut" aria-live="polite"></p>
+   <div class="btns"><button id="vmp">Measure in + basis</button><button id="vmx">Measure in &times; basis</button></div>
+   <p id="vres" class="mut" aria-live="polite">Measuring in the matching basis is certain. In the other basis it is a coin flip and the photon collapses to the measured state.</p>
+  </div></div>
+</section>
+
+<section id="lab" class="labsec">
+ <div class="lab-head"><h2>Transmission laboratory</h2>
+  <div class="modes" role="group" aria-label="Mode"><button id="modeL" aria-pressed="true">Learning mode</button><button id="modeE" aria-pressed="false" class="alt">Experiment mode</button></div></div>
+ <div class="lab-grid">
+  <aside class="panel lab-side" aria-label="Experiment controls">
+   <div class="blk">
+    <div class="blk-h"><b>Transmission speed</b><span id="speedv" class="speedv">1&times;</span></div>
+    <div id="speedChips" class="speedgrid" role="group" aria-label="Speed presets"><button data-s="0.25" title="Very slow" aria-pressed="false">0.25&times;</button><button data-s="0.5" title="Slow" aria-pressed="false">0.5&times;</button><button data-s="1" title="Normal" aria-pressed="true">1&times;</button><button data-s="1.5" title="Fast" aria-pressed="false">1.5&times;</button><button data-s="2" title="Very fast" aria-pressed="false">2&times;</button><button data-s="4" title="Maximum" aria-pressed="false">4&times;</button></div>
+    <input id="speed" type="range" min="0.25" max="4" step="0.05" value="1" aria-label="Speed slider">
+   </div>
+   <div class="blk">
+    <div class="transport"><button id="play" class="wide">&#9654; Play</button><button id="step" class="alt">Step &rsaquo;</button><button id="restart" class="alt">&#8635; Restart</button><button id="instant" class="alt wide">Run instantly</button></div>
+    <div id="statusMsg" class="mut" aria-live="polite">Ready.</div>
+   </div>
+   <div class="blk">
+    <fieldset class="seg"><legend>Eve intercepts</legend>
+     <label><input type="radio" name="eve" value="0" checked><span>Off</span></label><label><input type="radio" name="eve" value="0.25"><span>25%</span></label><label><input type="radio" name="eve" value="0.5"><span>50%</span></label><label><input type="radio" name="eve" value="0.75"><span>75%</span></label><label><input type="radio" name="eve" value="1"><span>100%</span></label></fieldset>
+    <label class="fld"><span>Photons</span><input id="n" type="range" min="16" max="256" step="4" value="48"><output id="nv">48</output></label>
+   </div>
+   <div class="blk exp-only">
+    <div class="seedrow"><label class="fld2"><span>Seed</span><input id="seed" type="text" maxlength="24" aria-describedby="seedHelp"></label><button id="newSeed" class="alt">New seed</button></div>
+    <label class="fld2"><span>Alice&#39;s bits (optional)</span><input id="bits" type="text" placeholder="e.g. 10110010..." inputmode="numeric"></label><span id="bitsErr" class="warn"></span>
+    <label class="fld"><span>Noise</span><input id="noise" type="range" min="0" max="15" value="0"><output id="noisev">0%</output></label>
+    <label class="fld"><span>Photon loss</span><input id="loss" type="range" min="0" max="50" value="0"><output id="lossv">0%</output></label>
+    <span id="seedHelp" class="mut small2">Same seed + settings = same results at any speed. Changing a setting restarts the run.</span>
+   </div>
+  </aside>
+  <div class="lab-main">
+   <div class="pwrap"><div class="bar big"><span id="pfill"></span></div><span id="ptxt" class="mut">Ready</span></div>
+   <ol id="stageTrack" class="steps" aria-label="Protocol stages"></ol>
+   <canvas id="scene" width="900" height="260" role="img" aria-label="Alice sends photons through the quantum channel to Bob; Eve may intercept"></canvas>
+   <div id="alarm" class="alarm" role="alert" hidden></div>
+   <div id="stagePanel" class="panel learn-only"><h3 id="sTitle"></h3>
+    <div class="grid g2"><div><small>In simple words</small><p id="sSimple"></p></div><div><small>What happens physically</small><p id="sPhys"></p></div><div><small>Formula</small><p id="sFormula" class="formula"></p></div><div><small>Observation</small><p id="sObs" class="obs"></p></div></div></div>
+  </div>
+ </div>
+ <div class="wrap" tabindex="0" aria-label="Protocol table (scrollable)"><table id="tbl"></table></div>
+ <p class="mut legend">Red = a disagreement between Alice and Bob. Only the simulator sees these until they sample the key. <span class="tip" tabindex="0" data-tip="Quantum Bit Error Rate: disagreements / tested bits">QBER</span> is measured on the public sample.</p>
+</section>
+
+<section id="analytics"><h2>Live analytics</h2>
+ <div id="cards" class="stats"></div>
+ <div class="panel"><b>QBER meter</b> <span class="mut">(abort threshold <span id="thr"></span>%)</span><div class="meter"><span id="mfill"></span><i id="mthr"></i></div><div id="mtxt" class="mut"></div></div>
+ <div class="panel"><b>Alice vs Bob key comparison</b><div id="keys"></div></div>
+ <div class="panel"><b>QBER vs Eve interception rate</b> <span class="mut">(uses your current seed and settings)</span>
+  <div class="btns"><button id="cmpBtn">Run 5-rate comparison</button></div>
+  <canvas id="cmp" width="640" height="260" role="img" aria-label="Bar chart: measured QBER versus interception rate"></canvas><div id="cmpTxt" class="wrap"></div></div>
+</section>
+
+<section id="summary"><h2>Learning summary</h2>
+ <div id="sumLock" class="empty">Finish a simulation to unlock your personal summary. <button id="sumInstant" class="alt">Run one instantly</button></div>
+ <div id="sumBody" hidden>
+  <div class="panel"><h3>What did you discover?</h3><ul id="discover"></ul></div>
+  <div id="sumTopics" class="grid"></div>
+  <h3 class="sub">Key formulas</h3><dl id="formulas" class="grid"></dl>
+ </div>
+</section>
+
+<section id="quiz"><h2>Knowledge quiz</h2>
+ <div id="quizLock" class="empty">Complete one simulation to unlock the quiz. <button id="qOpen" class="alt">Open anyway</button></div>
+ <div id="quizBody" class="panel" hidden></div>
+</section>
+
+<section id="tasks"><h2>Quantum Engineer Challenges &ndash; Put Your Knowledge into Practice</h2>
+ <div class="pwrap"><div class="bar big"><span id="tfill"></span></div><span id="ttxt" class="mut"></span></div>
+ <div id="taskList"></div>
+</section>
+</main>
+<footer><p>Educational simulation of BB84 using ideal single photons. Real QKD needs authenticated classical channels, rigorous finite-key security proofs and defences against practical attacks.</p></footer>
+<script type="module" src="js/qkd/main.js"></script>
+</body></html>

@@ -1,0 +1,37 @@
+/* doubleslit-card.css - the Double-Slit card on the Experiments page. Fully self-contained. */
+.ds-feature, .ds-feature:hover, .ds-feature:focus, .ds-feature:visited { color: #e8f0ff; text-decoration: none; }
+.ds-feature {
+  display: grid; grid-template-columns: 165px minmax(0, 1fr) auto; gap: 22px; align-items: center;
+  margin: 20px 0; padding: 18px 22px; border-radius: 20px; box-sizing: border-box; width: 100%;
+  background: radial-gradient(700px 260px at 90% -20%, rgba(37, 99, 235, .3), transparent 60%), #050b18;
+  border: 1px solid rgba(125, 190, 255, .28); box-shadow: 0 18px 50px rgba(2, 8, 24, .28);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.45; text-align: left;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.ds-feature:hover { transform: translateY(-2px); border-color: #38bdf8; box-shadow: 0 22px 60px rgba(37, 99, 235, .35); }
+.ds-feature:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.ds-feature *, .ds-feature *::before, .ds-feature *::after { box-sizing: border-box; }
+.ds-feature-art { display: block; }
+.ds-feature-art svg { display: block; width: 165px; height: 90px; border-radius: 12px; background: #040a16; border: 1px solid rgba(125, 190, 255, .2); }
+.ds-feature-body { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.ds-feature-tag { align-self: flex-start; padding: 3px 11px; border-radius: 999px; font-size: .78rem; font-weight: 600; color: #b6e6ff; background: rgba(56, 189, 248, .14); border: 1px solid rgba(56, 189, 248, .35); }
+.ds-feature strong { font-size: 1.3rem; font-weight: 750; letter-spacing: -.01em; color: #f1f6ff; }
+.ds-feature-text { font-size: .95rem; color: #b8c8e8; max-width: 62ch; }
+.ds-feature-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.ds-feature-meta i { font-style: normal; font-size: .78rem; padding: 3px 10px; border-radius: 999px; color: #c7d6f2; border: 1px solid rgba(125, 190, 255, .25); }
+.ds-feature-go { padding: 11px 20px; border-radius: 12px; font-weight: 650; color: #fff; white-space: nowrap; background: linear-gradient(180deg, #2f7df6, #1f56d4); border: 1px solid #4f93ff; box-shadow: 0 8px 24px rgba(37, 99, 235, .35); }
+@media (max-width: 760px) {
+  .ds-feature { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ds-feature-art svg { width: 100%; height: 70px; }
+  .ds-feature-go { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-feature { transition: none; } .ds-feature:hover { transform: none; } }
+/* ===== ds-light-theme: white card on the Experiments page (light mode only) ===== */
+:root:not([data-theme="dark"]) .ds-feature,:root:not([data-theme="dark"]) .ds-feature:hover,:root:not([data-theme="dark"]) .ds-feature:focus,:root:not([data-theme="dark"]) .ds-feature:visited{color:#0f1b3d}
+:root:not([data-theme="dark"]) .ds-feature{background:linear-gradient(120deg,#ffffff 55%,#eef4ff);border:1px solid #dbe5f5;border-left:5px solid #2563eb;box-shadow:0 10px 30px rgba(30,64,175,.1)}
+:root:not([data-theme="dark"]) .ds-feature:hover{border-color:#2563eb;box-shadow:0 16px 40px rgba(37,99,235,.2)}
+:root:not([data-theme="dark"]) .ds-feature strong{color:#0b1b4d}
+:root:not([data-theme="dark"]) .ds-feature .ds-feature-text{color:#4a5d82}
+:root:not([data-theme="dark"]) .ds-feature .ds-feature-tag{background:#e0efff;border-color:#bfdbfe;color:#1d4ed8}
+:root:not([data-theme="dark"]) .ds-feature .ds-feature-meta i{color:#334e7a;background:#f3f8ff;border-color:#dbe5f5}
+:root:not([data-theme="dark"]) .ds-feature .ds-feature-go{background:linear-gradient(135deg,#2563eb,#4f46e5);border-color:#2563eb;color:#fff}

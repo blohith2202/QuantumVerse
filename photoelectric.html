@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{if(localStorage.getItem('qv-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <title>Photoelectric Effect – QuantumVerse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="3D virtual laboratory: release electrons with light, change metal, frequency and intensity, and find the stopping potential.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/photoelectric.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/pe-theme.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container pe" style="padding-bottom:48px">
+    <div class="page-head"><h1>Photoelectric Effect</h1><p>A 3D virtual laboratory. Operate the light, change the metal and watch electrons respond.</p></div>
+    <div id="pe-root"></div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="js/ui/photoelectric.js"></script>
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/pe-fix.js"></script>
+  <script type="module" src="js/ui/pe-light.js"></script>
+  <script type="module" src="js/ui/pe-white.js"></script>
+  <script type="module" src="js/ui/pe-quiz.js"></script>
+  <script type="module" src="js/ui/pex-fullscreen.js"></script>
+</body>
+</html>

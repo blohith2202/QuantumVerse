@@ -1,0 +1,61 @@
+/** pe-content.js - experiment modes, missions and final quiz. */
+const x14 = (f) => (f / 1e14).toFixed(2);
+
+export const MODES = [
+  { name: '1 · Below threshold', set: { metal: 'Sodium', f: 4.5e14, I: 70, V: 1 },
+    text: 'Red photons carry about 1.9 eV, but sodium needs 2.75 eV. No single photon can free an electron, so the current stays zero, even with bright light.' },
+  { name: '2 · Above threshold', set: { metal: 'Cesium', f: 6e14, I: 60, V: 1 },
+    text: 'Green photons (2.5 eV) beat the 2.1 eV work function of cesium. Electrons escape and cross to the collector, so a photocurrent flows.' },
+  { name: '3 · Change intensity', set: { metal: 'Potassium', f: 7e14, I: 25, V: 2 },
+    text: 'Drag Intensity up. More photons arrive each second, so more electrons are emitted and the current rises. Their maximum energy does not change.' },
+  { name: '4 · Change frequency', set: { metal: 'Sodium', f: 7.5e14, I: 50, V: 1 },
+    text: 'Drag Frequency. Higher frequency means more energy per photon, so the fastest electrons get faster (Kmax = hf − φ). Below the threshold, nothing is emitted.' },
+  { name: '5 · Stopping potential', set: { metal: 'Cesium', f: 7e14, I: 60, V: -0.3 },
+    text: 'Make the voltage more negative. Electrons slow down and the current falls. At V = −Vs (see the dashboard) even the fastest electron cannot reach the collector.' },
+];
+
+export const MISSIONS = [
+  { title: 'Find the threshold', badge: 'Threshold Finder', set: { metal: 'Sodium', f: 4e14, I: 60, V: 1 },
+    q: 'If you slowly raise the frequency of the light, what happens to the current?',
+    opts: ['It rises smoothly from zero', 'It stays zero, then switches on at one frequency', 'It is always on'], a: 1,
+    why: 'Electrons appear only once each photon has enough energy: above the threshold frequency.',
+    goal: 'Raise the Frequency slider until the current switches on.',
+    goalFn: (d, S, m) => m.sawZero && d.cur > 0,
+    result: (d, S) => `The current switched on near ${x14(S.f)}×10¹⁴ Hz. The threshold for ${S.metal} is f₀ = φ/h = ${x14(d.f0)}×10¹⁴ Hz. Below it, no electrons are emitted at all.` },
+  { title: 'Release electrons', badge: 'Electron Releaser', set: { metal: 'Zinc', f: 5.5e14, I: 60, V: 1 },
+    q: 'Zinc has a high work function (4.3 eV). Which light is most likely to release electrons?',
+    opts: ['Bright green light', 'Red light', 'Ultraviolet light'], a: 2,
+    why: 'Ultraviolet photons carry the most energy, so they can exceed a large work function.',
+    goal: 'Green light does nothing to zinc. Release electrons: use ultraviolet light, or pick a metal with a smaller work function.',
+    goalFn: (d) => d.cur > 0,
+    result: (d, S) => `Electrons released. Each photon carries ${d.Eph.toFixed(2)} eV, more than the ${d.phi} eV work function of ${S.metal}.` },
+  { title: 'Change intensity', badge: 'Intensity Investigator', set: { metal: 'Potassium', f: 7e14, I: 20, V: 2 },
+    q: 'You make the light brighter (same colour, above threshold). What changes?',
+    opts: ['Electrons become faster', 'More electrons per second', 'Nothing'], a: 1,
+    why: 'Brighter light means more photons per second, so more electrons. Each photon still has the same energy.',
+    goal: 'Raise Intensity to 60 % or more and watch the current.',
+    goalFn: (d, S) => d.cur > 0 && S.I >= 60,
+    result: (d, S, m) => `Current rose from ${m.start.cur.toFixed(1)} µA to ${d.cur.toFixed(1)} µA, but Kmax stayed at ${d.K.toFixed(2)} eV. Intensity changes how many electrons, not how energetic.` },
+  { title: 'Change frequency', badge: 'Frequency Explorer', set: { metal: 'Sodium', f: 7e14, I: 50, V: 1 },
+    q: 'You raise the frequency of light that is already above threshold. The electrons leave with…',
+    opts: ['More kinetic energy', 'Less kinetic energy', 'The same energy, only more of them'], a: 0,
+    why: 'Kmax = hf − φ. A higher f gives each photon more energy, and the extra becomes electron motion.',
+    goal: 'Raise the Frequency by at least 2×10¹⁴ Hz and watch Maximum kinetic energy.',
+    goalFn: (d, S, m) => d.cur > 0 && S.f - m.start.f >= 2e14,
+    result: (d, S, m) => `Kmax rose from ${m.start.K.toFixed(2)} eV to ${d.K.toFixed(2)} eV, following Kmax = hf − φ.` },
+  { title: 'Stopping potential', badge: 'Stopping Master', set: { metal: 'Cesium', f: 7e14, I: 60, V: 0 },
+    q: 'You apply a negative (retarding) voltage. What does it do to the emitted electrons?',
+    opts: ['Speeds them up', 'Slows them; enough voltage stops even the fastest', 'Nothing'], a: 1,
+    why: 'A negative collector pushes electrons back. The voltage that just stops the fastest one is the stopping potential.',
+    goal: 'Make the voltage negative until the current just reaches zero.',
+    goalFn: (d, S) => S.V < 0 && d.cur === 0 && -S.V - d.Vs < 0.2,
+    result: (d, S) => `The current stopped at V = ${S.V.toFixed(2)} V. The stopping potential is Vs = ${d.Vs.toFixed(2)} V, because eVs = Kmax = ${d.K.toFixed(2)} eV.` },
+];
+
+export const QUIZ = [
+  { q: 'The energy of one photon depends on its…', o: ['Intensity', 'Frequency', 'Distance travelled'], a: 1, w: 'E = hf. Brightness only changes how many photons arrive.' },
+  { q: 'Light below the threshold frequency shines on a metal. If you make it much brighter, what happens?', o: ['Electrons start to be emitted', 'Still no electrons', 'Electrons are emitted slowly'], a: 1, w: 'Each photon acts alone: a photon with too little energy cannot free an electron, however many arrive.' },
+  { q: 'A metal has φ = 2.0 eV and each photon has 3.0 eV. What is Kmax?', o: ['1.0 eV', '3.0 eV', '5.0 eV'], a: 0, w: 'Kmax = hf − φ = 3.0 − 2.0 = 1.0 eV.' },
+  { q: 'Above threshold, you double the intensity. What happens?', o: ['Current doubles, Kmax unchanged', 'Kmax doubles, current unchanged', 'Both double'], a: 0, w: 'Twice the photons gives twice the electrons, but each photon has the same energy.' },
+  { q: 'Kmax is 1.2 eV. What is the stopping potential?', o: ['0.6 V', '1.2 V', '2.4 V'], a: 1, w: 'eVs = Kmax, so Vs = 1.2 V.' },
+];

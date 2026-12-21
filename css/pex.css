@@ -1,0 +1,91 @@
+/* Experiment library + Photoelectric Effect experiment (Experiments page) */
+.pex { --ink: #0b1b4a; --mut: #475569; --ln: #dbe3f5; --cy: #22d3ee; --nv: #07122b; --nv2: #0d1d42; --tx: #e6efff; --mu: #93a8cf; margin-bottom: 8px; }
+.pex-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 8px; }
+.pex-card { position: relative; overflow: hidden; padding: 22px; border-radius: 22px; background: #fff; border: 1px solid var(--ln); box-shadow: 0 6px 20px rgba(11, 27, 74, .06); transition: transform .3s, box-shadow .3s; }
+.pex-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(11, 27, 74, .12); }
+.pex-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #22d3ee, #3b82f6); }
+.pex-card--alt::before { background: linear-gradient(90deg, #7c3aed, #ec4899); }
+.pex-ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 1.7rem; background: #eef6ff; margin-bottom: 12px; }
+.pex-card h3 { margin: 0 0 6px; color: var(--ink); }
+.pex-card p { margin: 0 0 12px; color: var(--mut); line-height: 1.5; }
+.pex-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.pex-meta span { padding: 4px 11px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: #f1f5ff; color: var(--ink); }
+
+/* experiment panel */
+.pex-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.pex-top h2 { margin: 0; color: var(--ink); }
+.pex-top .pex-meta { margin: 6px 0 0; }
+.pex-sec { margin-top: 30px; }
+.pex-sec > h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--ink); font-size: 1.25rem; }
+.pex-sec > h3 i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .9rem; color: #fff; background: linear-gradient(135deg, #22d3ee, #3b82f6); }
+.pex-def { padding: 18px 20px; border-radius: 18px; background: linear-gradient(135deg, #eaf6ff, #eef0ff); border: 1px solid #cfe0ff; color: var(--ink); line-height: 1.6; font-size: 1.04rem; }
+.pex-def b { color: #1d4ed8; }
+.pex-formulas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+.pex-f { padding: 16px; border-radius: 18px; background: #fff; border: 1px solid var(--ln); }
+.pex-f small { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2563eb; }
+.pex-f .eq { display: block; margin: 8px 0; font: italic 600 1.7rem Georgia, "Times New Roman", serif; color: var(--ink); }
+.pex-f p { margin: 0; color: var(--mut); font-size: .92rem; line-height: 1.5; }
+.pex-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+.pex-k { padding: 16px 18px; border-radius: 18px; border: 1px solid var(--ln); background: #fff; }
+.pex-k b { display: block; color: var(--ink); margin-bottom: 4px; }
+.pex-k p { margin: 0; color: var(--mut); line-height: 1.5; font-size: .94rem; }
+.pex-k--a { border-left: 5px solid #f59e0b; } .pex-k--b { border-left: 5px solid #22d3ee; }
+.pex-hist { margin: 12px 0 0; color: var(--mut); font-size: .92rem; line-height: 1.55; }
+
+/* lab (navy) */
+.pex-labwrap { padding: clamp(12px, 2vw, 20px); border-radius: 24px; color: var(--tx); border: 1px solid rgba(120, 170, 255, .22); background: radial-gradient(800px 360px at 85% -10%, rgba(34, 211, 238, .14), transparent 60%), linear-gradient(160deg, var(--nv), var(--nv2)); box-shadow: 0 22px 54px rgba(7, 18, 43, .3); }
+html[data-theme="dark"] .pex-labwrap { filter: invert(1) hue-rotate(180deg); }
+.pex-lab { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.pex-view canvas { width: 100%; aspect-ratio: 900 / 420; display: block; border-radius: 18px; background: radial-gradient(700px 300px at 40% 40%, #12306b, #081633 75%); border: 1px solid rgba(120, 170, 255, .22); }
+.pex-status { margin-top: 10px; padding: 12px 14px; border-radius: 14px; line-height: 1.55; background: rgba(255, 255, 255, .06); border: 1px solid rgba(120, 170, 255, .22); min-height: 3.4em; }
+.pex-status b { color: var(--cy); }
+.pex-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; color: var(--mu); font-size: .82rem; }
+.pex-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.pex-ctrl { padding: 14px; border-radius: 18px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(120, 170, 255, .22); }
+.pex-ctrl h4 { margin: 14px 0 6px; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cy); }
+.pex-ctrl h4:first-child { margin-top: 0; }
+.pex-sl { display: grid; gap: 4px; margin: 4px 0 6px; font-size: .86rem; }
+.pex-sl output { color: var(--tx); font-weight: 700; font-size: .84rem; }
+.pex-sl input { width: 100%; accent-color: var(--cy); }
+.pex-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.pex-chip, .pex-sw { cursor: pointer; font: inherit; font-size: .82rem; font-weight: 700; padding: 7px 11px; border-radius: 999px; color: var(--tx); background: rgba(255, 255, 255, .06); border: 1px solid rgba(120, 170, 255, .25); transition: border-color .2s, background .2s; }
+.pex-chip:hover, .pex-sw:hover { border-color: var(--cy); }
+.pex-chip.on { background: rgba(34, 211, 238, .18); border-color: var(--cy); color: #fff; }
+.pex-sw { width: 100%; border-radius: 12px; padding: 10px; font-size: .92rem; }
+.pex-sw.on { background: linear-gradient(135deg, #22d3ee, #60a5fa); color: #04101f; border-color: transparent; }
+.pex-note { margin: 4px 0 0; color: var(--mu); font-size: .8rem; line-height: 1.45; }
+.pex-reset { margin-top: 12px; width: 100%; }
+.pex-read { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.pex-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.pex-tile { padding: 11px 13px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(120, 170, 255, .22); }
+.pex-tile small { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--mu); }
+.pex-tile b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.pex-tile.hot { border-color: var(--cy); }
+.pex-box { padding: 13px 14px; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(120, 170, 255, .22); }
+.pex-box h4 { margin: 0 0 10px; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; color: var(--cy); }
+.pex-etrack { position: relative; height: 26px; border-radius: 9px; background: rgba(255, 255, 255, .08); margin: 16px 0 8px; }
+.pex-efill { height: 100%; display: flex; border-radius: 9px; overflow: hidden; transition: width .35s ease; }
+.pex-efill i { display: block; height: 100%; transition: flex-basis .35s ease; }
+.pex-efill .phi, .pex-leg .phi { background: #f59e0b; } .pex-efill .k, .pex-leg .k { background: #22d3ee; }
+.pex-emark { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed #fff; transition: left .35s ease; }
+.pex-emark span { position: absolute; top: -16px; left: -8px; font-size: .75rem; font-weight: 700; }
+.pex-leg { display: flex; gap: 14px; flex-wrap: wrap; color: var(--mu); font-size: .8rem; }
+.pex-leg b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.pex-box canvas { width: 100%; height: 180px; display: block; }
+
+/* tasks */
+.pex-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pex-task { display: flex; gap: 14px; padding: 16px; border-radius: 18px; background: #fff; border: 1px solid var(--ln); transition: border-color .3s, background .3s; }
+.pex-task.now { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, .14); }
+.pex-task.done { background: #f0fdf9; border-color: #5eead4; }
+.pex-chk { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #2563eb; background: #eaf1ff; }
+.pex-task.done .pex-chk { background: #14b8a6; color: #fff; }
+.pex-task b { color: var(--ink); }
+.pex-task p { margin: 3px 0 0; color: var(--mut); line-height: 1.5; font-size: .94rem; }
+.pex-why { margin-top: 8px !important; padding: 10px 12px; border-radius: 12px; background: #e6fbf4; color: #065f46 !important; animation: pex-up .45s ease both; }
+.pex-win { margin-top: 14px; padding: 20px; text-align: center; border-radius: 20px; color: #fff; background: linear-gradient(135deg, #0b1b4a, #1d4ed8 60%, #0891b2); animation: pex-up .5s ease both; }
+.pex-win h3 { color: #fff; margin: 0 0 6px; } .pex-win p { margin: 0 0 12px; color: #d6e4ff; }
+@keyframes pex-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) { .pex-lab, .pex-read { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pex-why, .pex-win { animation: none; } .pex-efill, .pex-efill i, .pex-emark { transition: none; } }

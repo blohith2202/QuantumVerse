@@ -15,12 +15,8 @@ const $ = (id) => document.getElementById(id);
 const KEY = 'quantumverse-experiments-done';
 const num = (x) => (Math.abs(x) < 5e-4 ? 0 : Math.round(x * 1000) / 1000);
 
-function loadDone() { try { return new Set(JSON.parse(sessionStorage.getItem(KEY) || '[]')); } catch { return new Set(); } }
-function saveDone(set) { try { sessionStorage.setItem(KEY, JSON.stringify([...set])); } catch { /* private mode */ } }
-const RESET_ON_REFRESH = true;
-const navType = performance.getEntriesByType('navigation')[0];
-if (RESET_ON_REFRESH && navType && navType.type === 'reload') { try { sessionStorage.removeItem(KEY); } catch { /* ignore */ } }
-try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+function loadDone() { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { return new Set(); } }
+function saveDone(set) { try { localStorage.setItem(KEY, JSON.stringify([...set])); } catch { /* private mode */ } }
 const done = loadDone();
 
 const sphere = createSphereView($('cv'));
@@ -33,21 +29,21 @@ function updateFinale() {
   const total = EXPERIMENTS.length, n = done.size, ok = n >= total;
   const btn = $('finale-btn');
   $('finale').classList.toggle('is-ready', ok);
-  $('finale').classList.toggle('is-locked', !ok);
+  $('finale').classList.toggle('is-locked', false);
   $('finale-title').textContent = ok
     ? '\u{1F389} Journey complete: your roadmap is unlocked!'
-    : '\u{1F512} Roadmap locked: please complete the challenges first';
+    : '\u{1F5FA} Your roadmap is open: finish the challenges to complete the journey';
   $('finale-text').textContent = ok
     ? '\u{1F31F} You finished every challenge. Your roadmap shows where to go next, from fundamentals to a real project.'
-    : `Complete all ${total} challenges to unlock your roadmap. Your progress: ${n}/${total} \u2728 You can do it! \u{1F4AA}`;
-  btn.textContent = ok ? 'View your roadmap \u2192' : `\u{1F512} Locked (${n}/${total})`;
-  btn.classList.toggle('is-locked', !ok);
-  btn.setAttribute('aria-disabled', String(!ok));
-  btn.setAttribute('href', ok ? 'roadmap.html' : '#');
+    : `Complete all ${total} challenges to finish your journey. Your progress: ${n}/${total} \u2728 You can do it! \u{1F4AA}`;
+  btn.textContent = 'View your roadmap \u2192';
+  btn.classList.toggle('is-locked', false);
+  btn.setAttribute('aria-disabled', 'false');
+  btn.setAttribute('href', 'roadmap.html');
   $('finale-replay').hidden = !ok;
 }
 $('finale-btn').addEventListener('click', (e) => {
-  if (done.size < EXPERIMENTS.length) {
+  if (false) {
     e.preventDefault();
     toast(`Finish all ${EXPERIMENTS.length} challenges to unlock the roadmap (${done.size}/${EXPERIMENTS.length} done) \u{1F512}`, '\u{1F3AF}');
   }

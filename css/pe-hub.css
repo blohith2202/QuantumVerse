@@ -1,0 +1,64 @@
+/* pe-hub.css - Photoelectric Effect entry at the end of the Experiments page. Theme-neutral colours so light and dark both work. */
+.peh{margin-top:28px;padding:0;overflow:hidden;scroll-margin-top:90px}
+.peh-open{display:flex;align-items:center;gap:16px;width:100%;padding:20px 24px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.peh-open:hover{background:rgba(37,99,235,.06)}
+.peh-open:focus-visible,.peh-choice:focus-visible{outline:3px solid rgba(37,99,235,.55);outline-offset:-3px}
+.peh-open__icon{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;font-size:1.6rem;background:linear-gradient(135deg,#2563eb,#60a5fa);color:#fff}
+.peh-open__txt{flex:1;display:flex;flex-direction:column;gap:2px}
+.peh-open__txt b{font-size:1.2rem}
+.peh-open__txt small{opacity:.7;font-size:.9rem}
+.peh-open__chev{font-size:1.3rem;transition:transform .25s}
+.peh.is-open .peh-open__chev{transform:rotate(180deg)}
+.peh-body{padding:4px 24px 26px;animation:peh-in .35s ease both}
+@keyframes peh-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.peh [hidden]{display:none!important}
+
+.peh-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.peh-choice{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:16px;border:1.5px solid rgba(100,116,139,.35);border-radius:14px;background:rgba(37,99,235,.05);color:inherit;font:inherit;cursor:pointer;transition:.18s}
+.peh-choice:hover{border-color:#2563eb;transform:translateY(-2px)}
+.peh-choice.is-on{border-color:#2563eb;background:rgba(37,99,235,.14);box-shadow:0 8px 22px rgba(37,99,235,.2)}
+.peh-choice__ico{font-size:1.6rem}
+.peh-choice b{font-size:1.05rem}
+.peh-choice small{opacity:.72;font-size:.85rem;line-height:1.35}
+
+.peh-views{margin-top:18px;scroll-margin-top:90px}
+.peh-view{animation:peh-in .35s ease both}
+.peh-vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.peh-link{font-weight:600;color:#2563eb;text-decoration:none}
+.peh-link:hover{text-decoration:underline}
+.peh-loading{opacity:.7;padding:18px 4px}
+.peh-frame{display:block;width:100%;height:clamp(640px,88vh,1000px);border:1.5px solid rgba(100,116,139,.35);border-radius:14px;visibility:hidden}
+.peh-frame.is-ready{visibility:visible}
+
+/* concepts */
+.peh-concepts h3{margin:0 0 6px;font-size:1.35rem}
+.peh-concepts h4{margin:22px 0 10px;font-size:1.05rem}
+.peh-lead{font-size:1.05rem;line-height:1.6;margin:0 0 14px}
+.peh-fig{margin:0;padding:14px;border:1.5px solid rgba(100,116,139,.35);border-radius:14px;background:rgba(37,99,235,.04)}
+.peh-fig svg{display:block;width:100%;height:auto;max-height:300px;color:inherit}
+.peh-fig svg text{fill:currentColor;font-size:12px;font-family:inherit}
+.peh-fig figcaption{margin-top:8px;font-size:.9rem;opacity:.75;text-align:center}
+.peh-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.peh-term{padding:14px 16px;border-radius:12px;border:1.5px solid rgba(100,116,139,.3);border-left:5px solid #2563eb;background:rgba(37,99,235,.05)}
+.peh-term b{display:block;margin-bottom:4px}
+.peh-term span{font-size:.92rem;line-height:1.5;opacity:.9}
+.peh-formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.peh-formula{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(37,99,235,.35);background:rgba(37,99,235,.08)}
+.peh-eq{font-size:1.3rem;font-weight:800;font-family:ui-serif,Georgia,serif}
+.peh-formula span:last-child{font-size:.9rem;opacity:.8}
+.peh-consts{margin:10px 0 0;font-size:.9rem;opacity:.75}
+.peh-tablewrap{overflow-x:auto}
+.peh-table{width:100%;border-collapse:collapse;min-width:520px;font-size:.93rem}
+.peh-table th,.peh-table td{padding:10px 12px;border-bottom:1px solid rgba(100,116,139,.3);text-align:left}
+.peh-table th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;opacity:.75}
+.peh-example{padding:14px 16px;border-radius:12px;background:rgba(34,197,94,.1);border:1.5px solid rgba(34,197,94,.4);line-height:1.6}
+.peh-why{margin:0;padding-left:20px;line-height:1.65}
+.peh-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+@media (max-width:700px){
+  .peh-choices{grid-template-columns:1fr}
+  .peh-open{padding:16px}
+  .peh-body{padding:4px 14px 20px}
+  .peh-frame{height:clamp(560px,82vh,900px)}
+}
+@media (prefers-reduced-motion:reduce){.peh *{animation:none!important;transition:none!important}}

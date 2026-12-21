@@ -395,10 +395,23 @@ function renderLessons() {
 /* ---------- quiz -------------------------------------------------------------------- */
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let level = null, qs = [], qi = 0, score = 0, locked = false;
+const QUIZ_BEST_KEY = 'quantumverse-learn-quiz-best';
+function loadQuizBest() {
+  try { return JSON.parse(localStorage.getItem(QUIZ_BEST_KEY) || '{}'); }
+  catch { return {}; }
+}
+function saveQuizBest(l, value) {
+  const best = loadQuizBest();
+  if (!Number.isFinite(best[l]) || value > best[l]) {
+    best[l] = value;
+    try { localStorage.setItem(QUIZ_BEST_KEY, JSON.stringify(best)); } catch { /* private mode */ }
+  }
+}
 
 function quizMenu() {
+  const best = loadQuizBest();
   $('quiz').innerHTML = `<div class="lq-levels">${Object.keys(QUIZ_BANK).map((l) =>
-    `<button type="button" class="lq-level" data-l="${l}"><b>${l}</b><small>${l === 'Easy' ? 'Ideas and vocabulary' : l === 'Medium' ? 'Reading amplitudes and circuits' : 'Proofs, numbers and history'}</small></button>`).join('')}</div>`;
+    `<button type="button" class="lq-level" data-l="${l}"><b>${l}</b><small>${l === 'Easy' ? 'Ideas and vocabulary' : l === 'Medium' ? 'Reading amplitudes and circuits' : 'Proofs, numbers and history'}${Number.isFinite(best[l]) ? ` · Best: ${best[l]}/${QUIZ_BANK[l].length}` : ''}</small></button>`).join('')}</div>`;
 }
 function startQuiz(l) {
   level = l; qi = 0; score = 0;
@@ -413,8 +426,10 @@ function showQ() {
     <p class="lq-why" hidden></p><div class="lq-btns"><button type="button" class="btn btn--primary btn--small" id="lq-nextq" hidden>${qi === qs.length - 1 ? 'See result' : 'Next question →'}</button></div>`;
 }
 function endQuiz() {
+  saveQuizBest(level, score);
+  const best = loadQuizBest()[level];
   const msg = score >= 9 ? 'Excellent! You understand the core ideas.' : score >= 7 ? 'Good work. Review the lessons you missed.' : 'Keep going: re-read the lessons and try again.';
-  $('quiz').innerHTML = `<div class="lq-result"><div class="lq-score">${score}<small>/ ${qs.length}</small></div><p><b>${level}</b>: ${msg}</p>
+  $('quiz').innerHTML = `<div class="lq-result"><div class="lq-score">${score}<small>/ ${qs.length}</small></div><p><b>${level}</b>: ${msg}</p><p>Best score: ${best}/${qs.length}</p>
     <div class="lq-btns"><button type="button" class="btn btn--primary btn--small" data-again="1">Try ${level} again</button><button type="button" class="btn btn--outline btn--small" data-menu="1">Choose another level</button></div></div>`;
 }
 function setupQuiz() {

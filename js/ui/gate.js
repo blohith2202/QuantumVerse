@@ -3,18 +3,14 @@ import { EXPERIMENTS } from '../data/experiments.js';
 import { toast } from './celebrate.js';
 
 const KEY = 'quantumverse-experiments-done';
-const RESET_ON_REFRESH = true;
-const navType = performance.getEntriesByType('navigation')[0];
-if (RESET_ON_REFRESH && navType && navType.type === 'reload') { try { sessionStorage.removeItem(KEY); } catch { /* ignore */ } }
-try { localStorage.removeItem(KEY); } catch { /* ignore */ }
 const count = () => {
   try {
-    const ids = new Set(JSON.parse(sessionStorage.getItem(KEY) || '[]'));
+    const ids = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
     return EXPERIMENTS.filter((e) => ids.has(e.id)).length;
   } catch { return 0; }
 };
 const total = EXPERIMENTS.length;
-const unlocked = () => count() >= total;
+const unlocked = () => true;
 const page = (location.pathname.split('/').pop() || 'index.html');
 const msg = () => `Finish all ${total} challenges to unlock the roadmap (${count()}/${total} done) \u{1F512}`;
 
