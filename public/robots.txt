@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quantum-verse-hazel.vercel.app/sitemap.xml
